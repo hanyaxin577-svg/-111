@@ -1,0 +1,17 @@
+\contentsline {section}{\numberline {1}项目概述}{2}{section.1}%
+\contentsline {section}{\numberline {2}开发环境}{2}{section.2}%
+\contentsline {section}{\numberline {3}项目结构（主要文件）}{2}{section.3}%
+\contentsline {section}{\numberline {4}关键类说明}{2}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Point}{2}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Block}{2}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Tetris}{2}{subsection.4.3}%
+\contentsline {section}{\numberline {5}关键实现与改动记录}{3}{section.5}%
+\contentsline {subsection}{\numberline {5.1}1. 兼容 kbhit 名称弃用（C4996）}{3}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}2. mciSendString 链接错误 (LNK2019)}{3}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}3. 消行音效错误：音效持续播放}{3}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}4. 文本显示编码与抗锯齿}{3}{subsection.5.4}%
+\contentsline {section}{\numberline {6}构建与运行}{4}{section.6}%
+\contentsline {section}{\numberline {7}测试与验证}{4}{section.7}%
+\contentsline {section}{\numberline {8}待改进项}{4}{section.8}%
+\contentsline {section}{\numberline {9}附录：关键代码片段位置}{4}{section.9}%
+\contentsline {section}{\numberline {10}结论}{4}{section.10}%

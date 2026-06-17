@@ -1,0 +1,144 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+% Set CJK fonts so Chinese characters use CJK font
+\setCJKmainfont{Microsoft YaHei}
+% Ensure monospaced (tt) family can also display CJK characters
+\setCJKmonofont{Microsoft YaHei}
+% For simplicity and to avoid missing-glyph issues, set main font to a font that
+% contains Chinese glyphs on this Windows system
+\setmainfont{Microsoft YaHei}
+\setmonofont{Consolas}
+\usepackage{geometry}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\usepackage{hyperref}
+% Remove colored link boxes (make links appear without red boxes)
+\hypersetup{hidelinks}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{shapes.multipart,arrows.meta,positioning}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,backgroundcolor=\color{gray!5},columns=flexible}
+\title{俄罗斯方块项目实践报告}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本报告总结了基于 EasyX 图形库的 俄罗斯方块（Tetris）项目的实现过程、关键代码说明、已解决的问题与改进点，以及构建与运行方法。
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{项目概述}
+该项目为使用 C++ 与 EasyX 图形库实现的单机俄罗斯方块游戏。主要实现功能包括：方块生成、下落、左右移动、旋转、消行判定、计分与音效等。
+
+\section{开发环境}
+\begin{itemize}
+\item 操作系统：Windows 10/11
+\item 开发工具：Microsoft Visual Studio Community 2026
+\item 编译器：MSVC (随 Visual Studio)
+\item 图形库：EasyX
+\item 代码存放路径：C:\texttt{C:/Users/20491/source/repos/俄罗斯方块111/}
+\end{itemize}
+
+\section{项目结构（主要文件）}
+\begin{itemize}
+\item Block.h / Block.cpp -- 方块类，包含方块形态、绘制与与地图交互逻辑。
+\item Tetris.h / Tetris.cpp -- 游戏主逻辑，包含窗口初始化、主循环、按键处理、消行与计分。
+\item res/ -- 资源目录，包含背景、音效等。
+\end{itemize}
+
+\section{关键类说明}
+\subsection{Point}
+表示方块的小方格坐标（行/列）：
+\begin{verbatim}
+struct Point { int row; int col; };
+\end{verbatim}
+
+\subsection{Block}
+核心职责：方块的状态、移动、旋转、绘制以及与地图的碰撞检测。
+主要接口：Block(), drop(), moveLeftRight(), rotate(), draw(), getimages(), blockInMap(), solidify().
+
+\subsection{Tetris}
+负责整个游戏流程控制：初始化图形窗口、主循环、按键输入、时间控制、清行与计分等。
+
+\section{关键实现与改动记录}
+在开发调试过程中，为修复编译/运行问题与提升显示效果，对代码做了若干必要修改，记录如下：
+
+\subsection{1. 兼容 kbhit 名称弃用（C4996）}
+问题：MSVC 报警告 "kbhit 被弃用，推荐使用 \_kbhit"。为避免大量调用处改动，添加宏映射：
+\begin{verbatim}
+#define kbhit _kbhit
+#include <conio.h>
+\end{verbatim}
+该改动保留了原有调用形式并消除警告。
+
+\subsection{2. mciSendString 链接错误 (LNK2019)}
+问题：调用 mciSendString 播放音效时出现未解析外部符号。修复方法：在 Tetris.cpp 中包含多媒体头并链接 winmm 库：
+\begin{verbatim}
+#include <mmsystem.h>
+#pragma comment(lib, "winmm.lib")
+\end{verbatim}
+
+\subsection{3. 消行音效错误：音效持续播放}
+描述：原先在 clearLine() 中，播放音效的调用被放在了 if 块之外，导致每次检测都会触发播放。已移动至仅当实际消行时（lines > 0）才播放：
+\begin{lstlisting}
+if (lines > 0) {
+	// 计算加分
+	mciSendString(L"play res/xiaochu1.mp3", 0, 0, 0);
+	update = true;
+}
+\end{lstlisting}
+
+\subsection{4. 文本显示编码与抗锯齿}
+问题：在 Unicode 编译下，outtextxy 需要宽字符。改为使用 \texttt{wchar\_t} 与 \texttt{swprintf\_s}，并用 \texttt{LOGFONT} 设置 ClearType：
+\begin{verbatim}
+wchar_t scoreText[32];
+swprintf_s(scoreText, sizeof(scoreText)/sizeof(wchar_t), L" %d", score);
+LOGFONT lf; memset(&lf,0,sizeof(lf)); lf.lfHeight=24; lf.lfQuality=CLEARTYPE_QUALITY; wcscpy_s(lf.lfFaceName,L"微软雅黑"); settextstyle(&lf);
+outtextxy(670,727,scoreText);
+\end{verbatim}
+此修改解决了乱码并开启了子像素抗锯齿（ClearType），提高字体显示质量。
+
+\section{构建与运行}
+\begin{enumerate}
+\item 在 Visual Studio 中打开解决方案（\texttt{俄罗斯方块111.sln}）。
+\item 确保项目以 Unicode 编译（项目属性 - 常规 - 字符集 - 使用 Unicode）。
+\item 检查资源目录 res/ 中的图片与音频文件存在。
+\item Build -> Rebuild Solution，然后运行调试或直接启动可执行文件。
+\end{enumerate}
+
+\section{测试与验证}
+主要验证点：
+\begin{itemize}
+\item 方块基本移动、旋转与边界检测。
+\item 方块落到底部后固化并生成下一块。
+\item 消行后计分正确、音效只在消行时触发。
+\item 分数显示清晰、无乱码并启用抗锯齿。
+\end{itemize}
+
+\section{待改进项}
+\begin{itemize}
+\item 音效管理应更稳健：目前使用 mciSendString 播放简单音效，建议改用 PlaySound 或第三方音频库以支持并发、停止与音量控制。
+\item 使用资源管理类封装 IMAGE 加载与释放，防止内存泄漏。
+\item 增加暂停、计时、关卡与更丰富 UI 显示。
+\end{itemize}
+
+\section{附录：关键代码片段位置}
+\begin{itemize}
+\item 方块类：\texttt{Block.h}
+\item 主逻辑：\texttt{Tetris.cpp}（按键处理 keyEvent、消行 clearLine、计分 drawScore）
+\end{itemize}
+
+\section{结论}
+本项目实现了基础的俄罗斯方块玩法，并在调试过程中修复了若干平台相关与显示相关的问题。后续可按上述待改进项继续增强体验与代码健壮性。
+
+\end{document}

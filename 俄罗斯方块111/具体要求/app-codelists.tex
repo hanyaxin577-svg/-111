@@ -1,0 +1,29 @@
+% 本文件是示例论文的一部分
+% 论文的主文件位于上级目录的 `main.tex`
+
+\section{附录：核心代码清单}
+
+%%%%%%%% 插入代码  【使用listings宏包】 %%%%%%%%
+\subsection{直接插入代码片段}
+在文档的任意位置，使用 lstlisting 环境即可。
+\begin{lstlisting}[caption={示例代码}, label=lst:cpp]
+	#include <iostream>
+	int main() {
+		std::cout << "Hello, World!" << std::endl;
+		return 0;
+	}
+\end{lstlisting}
+
+
+\subsection{从外部文件导入代码}
+所有代码文件放到code文件夹中进行统一管理。
+\lstinputlisting[language=C++]{code/main.cpp}
+
+
+\subsection{引用示例代码}
+下面通过一个 C++ 语言的基本示例（见 \autoref{lst:cpp}）进行说明。
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+
+
+
+

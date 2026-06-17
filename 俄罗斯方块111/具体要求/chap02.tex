@@ -1,0 +1,474 @@
+% 本文件是示例论文的一部分
+% 论文的主文件位于上级目录的 `main.tex`
+
+\section{插图与表格}
+
+在此，简单介绍一些课程论文中诸如插图、表格、数字与单位等排版元素的排版方法
+及常用宏包的简要使用方法，希望能为读者写作时提供参考。
+
+\subsection{插图}
+\subsubsection{图片格式}
+使用xelatex命令编译时，\LaTeX{}支持\verb|.pdf|和\verb|.eps|格式的矢量图，
+也支持\verb|.jpg|、\verb|.png|或\verb|.bmp|格式的位图，当然也可以在\LaTeX{}
+中直接绘图，关于插图图片推荐的方式有：
+
+\begin{enumerate}[label=numeric]
+  \item 使用其它绘图工具绘图生导出或打印成 \verb|pdf| 格式的\emph{矢量图}。
+  \item 使用\LaTeX{}的宏包来绘制插图，如 \pkg{Ti\textit{k}Z}，它兼容所有 \LaTeX{} 环境，
+        字体能与全文统一，质量最佳，但是需要的学习成本较大。
+        请务必先阅读 \pkg{Ti\textit{k}Z} 文档教程，
+        然后可以去 texample\footnote{\url{http://texample.net/tikz}} 等网站上找类似的例子，
+  \item 利用截图工具生成位图，不过\emph{质量堪忧}，小心遭批。
+  \item 对于现场照片等只能用相机等设备拍照成位图插入，小心遭批。
+  \item 最后，一般论文都是\emph{单色印刷}的，请确保插图在黑白打印情况下的清晰度。
+\end{enumerate}
+
+\begin{figure}[!htb]
+  \centering
+  \newcounter{density}
+  \setcounter{density}{20}
+  \input{figs/tikz_rot}
+  \caption{在\LaTeX{}中直接用Ti\textit{k}Z绘制的矢量图}
+  \label{fig:tikzrot}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=4.1cm]{nwafu-circle}
+  \caption{CorelDraw绘制导出的校徽PDF矢量图}
+  \label{fig:logo}
+\end{figure}
+
+\subsubsection{插图浮动体}
+
+由于课程论文、课程设计或实习报告中往往包含许多图片，为了保证较好的阅读体验，图片往往需要足够大，
+而过大的图片有可能会带来分页困难，\LaTeX{}为此引入了\emph{浮动体}的机制，可
+以令大块的内容脱离上下文，自动布置于合适的位置，从而避免在排版中产生留白
+问题。对于插图，浮动体是通过\env{figure}环境实现的。同时，利用\env{figure}
+环境还能够较好地实现插图编号及交叉引用的自动化，如\ref{fig:tikzrot}所示。关
+于浮动体的细节，请参阅相关\LaTeX{}入门学习材料。
+
+\subsubsection{子图排版}
+
+如需要多个子图共用一个题注，需加载额外宏包，可以使用\pkg{subcaption}等宏包实现，
+如\autoref{fig:sub2}所示。若需要更为复杂的子图控制。
+
+\begin{figure}[!htb]
+  \centering
+  \subfloat[左边的大校徽\label{fig:sub1}]{
+    \includegraphics[width=2.8cm]{nwafu-circle}
+  }\quad
+  \subfloat[短标题：小校徽][小校徽，题注很长，不过请各位放心，它会自动换行\label{fig:sub2}]
+  {
+    \includegraphics[width=4.6cm]{nwafu-bar}
+  }
+  \caption{用subcaption宏包排版子图}
+  \label{fig:subfigs}
+\end{figure}
+
+强烈建议使用\emph{矢量图}图片，获得矢量图的一种方式是是直接使用
+\LaTeX{}的绘制宏包\pkg{Ti\textit{k}Z}、\pkg{pgfplots}等宏包进行绘制，另一
+种获取矢量图的方式是用Matplotlib、MatLab、Mathematica、Python等工具绘图后
+导出pdf格式的矢量图。如\ref{fig:plots}所示。
+
+\begin{figure}[htb]
+  \centering
+  \subfloat[二维图像\label{fig:func}]
+    {\includegraphics[scale=0.65]{figs/plot_2d}} \qquad
+  \subfloat[三维图像\label{fig:sum}]
+    {\includegraphics[scale=0.65]{figs/plot_3d}}
+  \caption{利用 \pkg{pgfplot} 绘图}
+  \label{fig:plots}
+\end{figure}
+
+\subsection{超宽插图排版(卧图)}
+
+如果需要插入图片超出了页面宽度，建议使用\emph{卧排}的方式实现排版，一种常
+用的方式是使用 \pkg{lscape}宏包提供的 \env{landscape}环境进行排版。效果参
+见\ref{fig:fullpage1}。
+
+\setcounter{subfigure}{0}
+\begin{landscape}
+\vspace*{\fill} % 填充空白
+\begin{figure}[!hb]
+  \centering
+  \subfloat[First caption\label{fig:fp1}]
+    {\includegraphics[width=.8\textheight]{nwafu-bar}} \\
+  \subfloat[Second caption]
+    {\includegraphics[height=2cm]{nwafu-bar}}
+  \caption{用卧排实现超宽插图排版}
+  \label{fig:fullpage1}
+\end{figure}
+\vspace*{\fill} % 填充空白
+\end{landscape}
+
+\subsection{表格}
+
+\subsubsection{内置表格排版环境}
+
+对于简单的表格，可以使用\LaTeX{}内置的 \env{tabular} 环境实现排版，
+如\ref{tab:city}。
+
+\begin{table}[htb]
+  \centering
+  \caption[城市人口]{城市人口数量排名 (source: Wikipedia)\label{tab:city}}
+  \begin{tabular}{lr}
+    \toprule
+    \multicolumn{1}{c}{城市} & \multicolumn{1}{c}{人口} \\
+    \midrule
+    Shanghai                 & 19,210,000               \\
+    Mexico City              & 20,116,842               \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\note{在课程论文、课程设计或实习报告中，表格要求采用三线表}，因此，需要使用\pkg{booktabs}宏包
+提供的\cs{toprule}、\cs{midrule}和\cs{bottomrule}分别绘制表格的顶线、中线
+和底线(顶线与底线比中线粗)。
+
+\subsubsection{表格浮动体}
+
+由于课程论文、课程设计或实习报告中表格数量较多，且表格内容(长度)变化较大，当表格过长(但在一页内)时，
+可能会带来分页困难，与插图类似，\LaTeX{}引入的\emph{浮动体}机制，可以使表格
+脱离上下文，自动布置于合适的位置，从而避免在排版中产生留白问题。对于表格，
+浮动体是通过\env{table}环境实现的。同时，利用\env{table}环境还能够较好地实
+现插图编号及交叉引用的自动化。
+
+\subsubsection{用tabularray宏包排版表格}
+
+\pkg{tabularray} 是基于\LaTeX3设计的宏包，它不依赖其它宏包，不仅
+提供了基本表格排版功能，而且采用简便键值列表方式实现了表格的内容与格式分离。
+该宏包被称为是新一代的表格排版，具体用法可见宏包的说明文档
+(\url{https://mirrors.cqu.edu.cn/CTAN/macros/latex/contrib/tabularray/tabularray.pdf})。
+耿楠完成了该说明文档的翻译
+(\url{https://gitee.com/nwafu_nan/tabularray-doc-zh-cn/releases/2022A})，
+同时在B站也发布了18集\pkg{tabularray}宏包使用讲解视频专集
+(\url{https://www.bilibili.com/video/BV1ag4y1L7C8})。
+
+\subsubsection{\pkg{tabularray}宏包的简单表格}
+
+可以使用\pkg{tabularray}宏包提供的\env{tblr}环境排版简单表格，
+如\ref{tab:tblr} 所示。
+
+\begin{table}[htb]
+  \caption{用tblr环境排版表格}
+  \label{tab:tblr}
+  \begin{tblr}{
+    colspec      = lcccc,              % 各列的列格式
+    hline{2}     = {2-3}{},            % 绘制每2条每2-3列的横线
+    hline{2}     = {4-5}{},            % 绘制每2条每4-5列的横线
+    hline{3}     = {solid},            % 绘制中线
+    cell{1}{1}   = {r=2}{},            % 合并第1列的第1、2行
+    cell{1}{2,4} = {c=2}{},            % 分另合并第1行的2、3列和第4、5列
+    cell{3-Z}{3} = {blue!20},          % 设置第3-Z行，第3列的背景色
+    cell{3-Z}{5} = {yellow!60,fg=red}, % 设置第3-Z行，第5列的背景色和前景色
+  }
+    Sample & I & & II & \\
+    & A & B & C & D \\
+    S1 & 5 & 6 & 7 & 8 \\
+    S2 & 6 & 7 & 8 & 5 \\
+  \end{tblr}
+\end{table}
+
+\subsubsection{\pkg{tabularray}宏包的彩色表格}
+
+\ref{tab:colortblr} 是用\pkg{tabularray}宏包排版的彩色表格。
+
+\begin{table}[htb]
+  \caption{用tblr环境排版彩色表格}
+  \label{tab:colortblr}
+  \begin{tblr}{%
+      hlines = {white},
+      vlines = {white},
+      cell{1,6}{odd} = {teal!20},
+      cell{1,6}{even} = {green!30},
+      cell{2,4}{1,4} = {red!40},
+      cell{3,5}{1,4} = {purple!50},
+      cell{2}{2} = {r=4,c=2}{c,cyan!20},
+    }
+    Alpha   & Beta  & Gamma   & Delta   \\
+    Epsilon & Zeta  & Eta     & Theta   \\
+    Iota    & Kappa & Lambda  & Mu      \\
+    Nu      & Xi    & Omicron & Pi      \\
+    Rho     & Sigma & Tau     & Upsilon \\
+    Phi     & Chi   & Psi     & Omega   \\
+  \end{tblr}
+\end{table}
+
+\subsubsection{\pkg{tabularray}宏包的跨页长表格}
+
+可以使用\pkg{tabularray}宏包的\env{longtblr}环境实现长表格的跨页排版，
+本模板已对对其格式进行详细设置，如\ref{tab:longtblr}所示。
+
+\begin{longtblr}[
+  theme = fancy, % 跨页长表格样式
+  caption = {实验数据表格},
+  entry = {实验数据},
+  label = {tab:longtblr},
+  note{a} = {第一个表注。},
+  note{$\dag$} = {第二个长长长长长长长的表注。},
+  remark{注意} = {一些常规说明，一些常规说明，一些常规说明。},
+  remark{来源} = {自力更生，自力更生，自力更生。},
+]{
+  width        = 0.95\linewidth,
+  rowhead      = 2,                % 跨页表头重复2行
+  cell{1}{1}   = {r=2}{c,m},       % 将第1列第1、2行合并
+  hline{3}     = { solid },        % 第3条水平线为三线表中线
+  row{1, 2}    = {c, m},           % 第1、2行居中
+  cell{3-Z}{Z} = {font=\bfseries}, % 第3到最后一行，最后一列加粗
+}
+  测试程序 & 正常运行 & 同步    & 检查点  & 卷回恢复 & 进程迁移 & 检查点   \\
+           & 时间(s)  & 时间(s) & 时间(s) & 时间(s)  & 时间(s)  & 文件(KB) \\
+  CG.A.2   & 23.05    & 0.002   & 0.116   & 0.035    & 0.589    & 32491    \\
+  CG.A.4   & 15.06    & 0.003   & 0.067   & 0.021    & 0.351    & 18211    \\
+  CG.A.8   & 13.38    & 0.004   & 0.072   & 0.023    & 0.210    & 9890     \\
+  CG.B.2   & 867.45   & 0.002   & 0.864   & 0.232    & 3.256    & 228562   \\
+  CG.B.4   & 501.61   & 0.003   & 0.438   & 0.136    & 2.075    & 123862   \\
+  CG.B.8   & 384.65   & 0.004   & 0.457   & 0.108    & 1.235    & 63777    \\
+  MG.A.2   & 112.27   & 0.002   & 0.846   & 0.237    & 3.930    & 236473   \\
+  MG.A.4   & 59.84    & 0.003   & 0.442   & 0.128    & 2.070    & 123875   \\
+  MG.A.8   & 31.38    & 0.003   & 0.476   & 0.114    & 1.041    & 60627    \\
+  MG.B.2   & 526.28   & 0.002   & 0.821   & 0.238    & 4.176    & 236635   \\
+  MG.B.4   & 280.11   & 0.003   & 0.432   & 0.130    & 1.706    & 123793   \\
+  MG.B.8   & 148.29   & 0.003   & 0.442   & 0.116    & 0.893    & 60600    \\
+  LU.A.2   & 2116.54  & 0.002   & 0.110   & 0.030    & 0.532    & 28754    \\
+  LU.A.4   & 1102.50  & 0.002   & 0.069   & 0.017    & 0.255    & 14915    \\
+  LU.A.8   & 574.47   & 0.003   & 0.067   & 0.016    & 0.192    & 8655     \\
+  LU.B.2   & 9712.87  & 0.002   & 0.357   & 0.104    & 1.734    & 101975   \\
+  LU.B.4   & 4757.80  & 0.003   & 0.190   & 0.056    & 0.808    & 53522    \\
+  CG.B.2   & 867.45   & 0.002   & 0.864   & 0.232    & 3.256    & 228562   \\
+  CG.B.4   & 501.61   & 0.003   & 0.438   & 0.136    & 2.075    & 123862   \\
+  CG.B.8   & 384.65   & 0.004   & 0.457   & 0.108    & 1.235    & 63777    \\
+  MG.A.2   & 112.27   & 0.002   & 0.846   & 0.237    & 3.930    & 236473   \\
+  MG.A.4   & 59.84    & 0.003   & 0.442   & 0.128    & 2.070    & 123875   \\
+  MG.A.8   & 31.38    & 0.003   & 0.476   & 0.114    & 1.041    & 60627    \\
+  MG.B.2   & 526.28   & 0.002   & 0.821   & 0.238    & 4.176    & 236635   \\
+  MG.B.4   & 280.11   & 0.003   & 0.432   & 0.130    & 1.706    & 123793   \\
+  LU.A.2   & 2116.54  & 0.002   & 0.110   & 0.030    & 0.532    & 28754    \\
+  LU.A.8   & 574.47   & 0.003   & 0.067   & 0.016    & 0.192    & 8655     \\
+  LU.B.2   & 9712.87  & 0.002   & 0.357   & 0.104    & 1.734    & 101975   \\
+  LU.B.8   & 2444.05  & 0.004   & 0.222   & 0.057    & 0.548    & 30134    \\
+  EP.A.2   & 123.81   & 0.002   & 0.010   & 0.003    & 0.074    & 1834     \\
+  EP.A.8   & 31.06    & 0.004   & 0.017   & 0.005    & 0.073    & 1661     \\
+  EP.B.2   & 495.49   & 0.001   & 0.009   & 0.003    & 0.196    & 2011     \\
+  EP.B.8   & 126.74   & 0.003   & 0.017   & 0.005    & 0.083    & 1656     \\
+\end{longtblr}
+
+当然也可以使用\pkg{longtable}等其它宏包排版跨页长表格，但考虑到宏包的陈旧及语法
+的复杂，本模板不再提供实例，有需要的可以参阅其它资料。
+
+\subsubsection{\pkg{tabularray}宏包的\pkg{booktabs}三线表格库}
+
+该模板已为\pkg{tabularray}宏包引入了\pkg{booktabs}库，因此可以通
+过\pkg{tabularray}宏包提供的\env{booktabs}环境更为灵活的实现三线表
+排版，如\ref{tab:booktabs}所示。
+
+\begin{table}[htb]
+  \caption{用tblr环境排版表格}
+  \label{tab:booktabs}
+  \begin{booktabs}{
+    colspec = lcccc,
+    cell{1}{1} = {r=2}{}, cell{1}{2,4} = {c=2}{},
+    cells = {font=\small},
+  }
+    \toprule
+    Sample & I & & II & \\
+    \cmidrule[lr]{2-3} \cmidrule[lr]{4-5}
+    & A & B & C & D \\
+    \midrule
+    S1 & 5 & 6 & 7 & 8 \\
+    S2 & 6 & 7 & 8 & 5 \\
+    \bottomrule
+  \end{booktabs}
+\end{table}
+
+当然，也可以直接使用\pkg{booktabs}宏包提供的命令实现三线表排版。
+
+\subsubsection{添加表格数据来源说明}
+
+对于课程论文、课程设计或实习报告，往往需要为表格添加数据来源说明及必要的其它注释说明。这可以
+使用\pkg{tabularray}宏包的\env{longtblr}跨页长表格环境(\ref{tab:longtblr})
+或\env{talltblr}浮动长表格环境实现。
+
+\pkg{tabularray}宏包的\env{talltblr}环境可以实现可浮动长表格，并可以实现表
+格题注和尾注排版，从而实现为表格添加数据来源说明，如\ref{tab:talltblr}
+
+\begin{table}[htp]
+  \begin{talltblr}[
+    theme = fancy,
+    caption = {用talltblr为表格添加脚注说明},
+    entry = {短标题},
+    label = {tab:talltblr},
+    note{a} = {第一个表注。},
+    note{$\dag$} = {第二个长长长长长长长的表注。},
+    remark{注意} = {一些常规说明，一些常规说明，一些常规说明。},
+    remark{来源} = {自力更生，自力更生，自力更生。},
+  ]{
+    colspec = {XXX}, width = 0.8\linewidth,
+    hline{2} = {solid},
+    cells = {font=\small},
+  }
+    列1   & 列2  & 列3                   \\
+    Epsilon & Zeta  & Eta\TblrNote{a}         \\
+    Iota    & Kappa & Lambda\TblrNote{$\dag$} \\
+  \end{talltblr}
+\end{table}
+
+\subsection{超宽表格排版(卧表)}
+
+如果需要插入超出页面宽度的表格，可以使用\pkg{lscape}宏包提供的 \env{landscape}
+环境排版\emph{卧表}，效果参见\ref{tab:toowidetab}。
+
+\begin{landscape}
+\vspace*{\fill} % 填充空白
+\begin{table}[!htb]
+  \centering
+  \caption{Laser specifications}
+  \label{tab:toowidetab}
+  \begin{tabular}{ccccccccc}
+    \toprule
+    Wavelength & Model & Package & Emmitter type & Manufacturer & Power (mW) & Iop (mA) & Ith (mA) & Vop (V)\\
+    \midrule
+    405 & DL-7386-101HG & TO-56 & single & sanyo & 50-70 & 70 & 35 & 4.8\\
+    450 & PL 450 & TO-38 & single & osram & 50-90 & 120 & 30 & 5.5\\
+    638 & ML520G54 & TO-56 & single & mitsubishi & 90-100 & 150 & 50 & 2.7\\
+    655 &  DL-5147-242 & TO-56 & single & sanyo & 30-50 & 80 & 40 & 3.8\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\vspace*{\fill} % 填充空白
+\end{landscape}
+
+\subsection{表格自动生成}
+
+也可以结合\pkg{csvsimple-l3}、\pkg{pgfplotstable}、\pkg{datatool}等宏包直接
+使用逗号分隔的CSV文件中的数据生成\LaTeX{}表格。在此，以\pkg{csvsimple-l3}%
+宏包为例进行简要说明。
+
+\subsubsection{用\cs{csvreader}命令生成三线表格}
+
+使用\pkg{csvsimple-l3}提供的\cs{csvreader}基础命令可根据提供的数据文件生成三线表格，
+如\ref{tab:csvreader}所示。
+
+\begin{table}[htb]
+  \centering
+  \caption{用\cs{csvreader}命令生成三线表格}
+  \label{tab:csvreader}
+  \csvreader[
+      tabular=cccc,
+      table head=\toprule 姓名 & 学号 & 性别 & 成绩 \\\midrule,
+      late after last line=\\\bottomrule
+    ]{data/grade.csv}{}{\csvlinetotablerow}
+\end{table}
+
+\subsubsection{用\cs{csvautotabularray}命令生成三线表格}
+
+\ref{tab:talltblrcsv} 是使用\cs{csvautotabularray}命令生成三线表格一个实例。
+
+\csvautotabularray[%
+    table centered,
+    head=true, % 第1行作为各列名称，不计入排版
+    table head= 姓名 & 学号 & 性别 & 成绩 \\, % 标题行
+  ] {data/grade.csv}
+  [%
+    tall,
+    theme        = fancy,
+    caption      = {实验数据表格},
+    entry        = {实验数据},
+    label        = {tab:talltblrcsv},
+    remark{注意} = {一些常规说明，一些常规说明，一些常规说明。},
+    remark{来源} = {自力更生，自力更生，自力更生。},
+  ][
+    width        = 0.65\linewidth,
+    colspec      = {*{4}{X[c]}},
+    hline{2}     = { solid },        % 第2条水平线为三线表中线
+  ]
+
+\subsubsection{用\cs{csvautolongtabularray}命令生成跨页长表格}
+
+\ref{tab:longtblrcsv} 是将\ref{tab:longtblr}中的数据存储在db.csv文件后，
+用\pkg{csvsimple-l3}宏包实现\LaTeX{}表格排版的一个例子。
+
+\csvautolongtabularray[%
+    table centered,
+    head=false, % 第1行计入排版
+    table head= { % 标题行
+      测试程序 & 正常运行 & 同步    & 检查点  & 卷回恢复 & 进程迁移 & 检查点   \\
+               & 时间(s)  & 时间(s) & 时间(s) & 时间(s)  & 时间(s)  & 文件(KB) \\
+    },
+  ]{data/db.csv}
+  [%
+    theme        = fancy,
+    caption      = {实验数据表格},
+    entry        = {实验数据},
+    label        = {tab:longtblrcsv},
+    remark{注意} = {一些常规说明，一些常规说明，一些常规说明。},
+    remark{来源} = {自力更生，自力更生，自力更生。},
+  ][
+    width        = 0.95\linewidth,
+    colspec      = {*{7}{X[c]}},
+    rowhead      = 2,                % 跨页表头重复2行
+    cell{1}{1}   = {r=2}{c,m},       % 将第1列第1、2行合并
+    hline{3}     = { solid },        % 第3条水平线为三线表中线
+    row{1, 2}    = {c, m},           % 第1、2行居中
+    cell{3-Z}{Z} = {font=\bfseries}, % 第3到最后一行，最后一列加粗
+  ]
+
+有关\pkg{csvsimple-l3}宏包的使用细节，请参阅\pkg{csvsimple-l3}宏包使用手册。
+
+在论文撰写中，应具备协作意识。排版是\LaTeX{}的事，而处理数据一定是
+Excel等软件、R语言等开发语言的强项。这些数据处理的结果，
+多数都可以非常方便的转存为逗号分隔的CSV数据文件。利用这个CSV数据实现表
+格自动排版，让各类软件各负其责，通力合作才是高效工作之道。在一个软件里
+干所有的事，不是好办法。
+
+为减轻负担，在\nwafupaper 模板并未直接引入这些CSV数据处理宏包，如果使用，
+则需要手动载入需要的宏包，并通过查阅其使用说明学习宏包使用方法。
+
+\subsection{图表浮动体}
+
+浮动体是\LaTeX{}排版中的一个重要概念，在排版图表时，一定要使用插图和表格浮
+动体实现排版，并用\cs{caption}命令添加题注以实现自动编号，\enquote{\emph{万万不可}}
+强制进行手动编号，否则将会失去\enquote{自动化}功能，从而造成不必要的麻烦！
+
+在\enquote{lshort-zh-cn.pdf}中有浮动体的详细说明，
+在\url{https://www.latexstudio.net/archives/9786.html}
+中也有浮动体使用技巧的说明，希望大家能够认真阅读并理解和掌握其使用方法和
+技巧。
+
+在撰写论文过程中，可以暂时不用考虑浮动体的浮动位置，等完全定稿后，现通过
+调整图片大小、添加文字占空间、删减文字腾空间等方式细调图表等浮动体位置，
+从而实现\emph{图表随文}的需求
+(\url{https://ask.latexstudio.net/ask/article/79.html})。
+
+\note{用浮动体、用浮动体、用浮动体}，重要的事要说三遍！一定要避免使用类似
+\enquote{如下图}、\enquote{如右表}等这样的方式撰写课程论文、课程设计或实习报告。
+
+另外，\env{longtable}和\env{longtblr}长表格环境不可用于浮动体环境。
+
+\subsection{数字与国际单位}
+
+本模板预加载 \pkg{siunitx} 来格式化文中的内联数字，该宏包有大量可定制的参数，
+请务必阅读其文档，并在文档导言部分设置格式。
+
+\begin{itemize}
+  \item 旋转角度为 \ang{90}、\ang{270}
+  \item 分辨率 \numproduct{1920 x 1080} 的像素数量约为 \num{2.07e6}
+  \item 电脑显示器的像素间距为 \SI{1.8}{\nm}、\SI{180}{\um} 还是 \SI{18}{\mm}？
+  \item 重力加速度 $g=\SI{9.8}{\kg\per\square\second}$、
+  $g=\SI[inter-unit-product=\ensuremath{{}\cdot{}}]{9.8}{\kg\per\square\second}$，
+  亦或 $g=\SI[per-mode=symbol]{9.8}{\kg\per\square\second}$
+\end{itemize}
+
+\subsection{中英文之间空格}
+
+很遗憾，目前 \LaTeX{} 和 \CTeX{} 虽然能处理普通汉字与英文之间的间隔，
+但是汉字与宏之间的空格仍然需要手工调整，请务必按以下的规则撰写原稿：
+\begin{itemize}[label=numeric]
+  \item 如\ref{fig:sub2} 所示：\verb|如\ref{fig:sub2} 所示|，
+      这个宏返回的是\enquote{图 x-xx}，所以前面两个汉字之间不能加空格，
+      后面数字与汉字之间必须加空格；
+  \item 距离为 1.7~个天文单位：\verb|距离为 1.7~个天文单位|，前面可以
+      不加空格（\CTeX 会修正），后面必须加 \verb|~| 以防止在 \enquote{1.7}
+      与\enquote{个}之间换行。此时更推荐写成 \SI{1.7}{au}：\verb|\SI{1.7}{au}|。
+\end{itemize}
